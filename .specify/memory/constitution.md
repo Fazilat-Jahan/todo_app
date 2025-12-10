@@ -1,55 +1,50 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 0.0.0 -> 1.0.0
+- Modified principles:
+  - [PRINCIPLE_1_NAME] -> Phase I Scope: MVP First
+  - [PRINCIPLE_2_NAME] -> User-Centric CLI
+  - [PRINCIPLE_3_NAME] -> Modern Python Stack
+  - [PRINCIPLE_4_NAME] -> Well-Defined Data Model
+  - [PRINCIPLE_5_NAME] -> Testability
+  - [PRINCIPLE_6_NAME] -> Spec-Driven Development
+- Added sections: None
+- Removed sections: None
+- Templates requiring updates: None
+- Follow-up TODOs: None
+-->
+# Todo App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Phase I Scope: MVP First
+For Phase I, the project is strictly limited to a Python CLI application with in-memory data storage (e.g., list/dictionary). There will be no database or file-based persistence. Core features are limited to: Add Task, Delete Task, Update Task, List Tasks, and Mark Task Complete/Toggle.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. User-Centric CLI
+The command-line interface must be menu-driven to guide the user. Robust input validation is mandatory for all user inputs to prevent errors and provide a clear, stable experience.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Modern Python Stack
+The project must use the latest stable version of Python. All dependencies must be managed within a virtual environment (`venv`). The `uv` tool should be used for running scripts and managing tasks.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Well-Defined Data Model
+Every task within the application must adhere to a strict, consistent data structure:
+- `id`: A unique identifier.
+- `title`: A brief, descriptive title.
+- `description`: A more detailed description of the task.
+- `status`: The current state of the task, restricted to "pending" or "complete".
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Testability
+All business logic must be written in a way that is easily testable. Unit tests should be created to validate the behavior of core functions, independent of the CLI.
 
-### [PRINCIPLE_6_NAME]
+### VI. Spec-Driven Development
+All development work must adhere to the Spec-Driven Development (SDD) methodology. This includes creating specifications, architectural plans, and task lists using the project's templates before implementation begins.
 
+## Development Workflow
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+The development process will follow the Red-Green-Refactor cycle where applicable, especially for business logic. All changes must be tied to a task defined in a `tasks.md` file, which is derived from a `plan.md` and `spec.md`.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution is the authoritative source for project rules and principles. Any proposed amendments must be documented, reviewed, and approved by the project owner. All pull requests and code reviews must verify compliance with these principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-12-10 | **Last Amended**: 2025-12-10
