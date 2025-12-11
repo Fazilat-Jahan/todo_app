@@ -1,0 +1,5 @@
+# This file is intentionally left empty for Phase 1,
+# but is created to support standard Python tooling.
+# Future dependencies will be added here.
+uv
+pytest
